@@ -511,7 +511,7 @@ body.is-orbit-mode #experience {
   align-items: center;
 }
 
-/* Hero Section — Direct Typography in Darkroom Space */
+/* Hero Section - Direct Typography in Darkroom Space */
 .chapter-hero {
   position: relative;
   justify-content: flex-start;
@@ -588,7 +588,7 @@ body.is-orbit-mode #experience {
   border-top: 1px solid var(--border);
 }
 
-/* Editorial Hardware Plates (Chapters 01–04) */
+/* Editorial Hardware Plates (Chapters 01-04) */
 .chapter-left { justify-content: flex-start; }
 .chapter-right { justify-content: flex-end; }
 

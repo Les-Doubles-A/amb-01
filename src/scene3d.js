@@ -1,5 +1,5 @@
 /**
- * AMB · 01 — Real-Time Responsive 3D Motion Stage (Three.js + Meshopt GLB)
+ * AMB-01 - Real-Time Responsive 3D Motion Stage (Three.js + Meshopt GLB)
  * High-performance WebGL pipeline:
  *  - Meshopt + quantized GLB decoding
  *  - Shared PBR material pool + full disposal of unused GLTF/env resources
@@ -204,7 +204,7 @@ export class Scene3D {
     this.renderer.toneMappingExposure = 1.15;
     this.renderer.outputColorSpace = SRGBColorSpace;
 
-    // Studio PMREM reflection environment — dispose temporary RoomEnvironment immediately
+    // Studio PMREM reflection environment - dispose temporary RoomEnvironment immediately
     const pmrem = new PMREMGenerator(this.renderer);
     const envScene = new RoomEnvironment();
     this.envRT = pmrem.fromScene(envScene, 0.04);
@@ -370,7 +370,7 @@ export class Scene3D {
     chipLight.position.set(0.28, 0.14, 0.12);
     this.scene.add(chipLight);
 
-    // Deep chiaroscuro shadow floor — velvet contrast on the dark side of the bust
+    // Deep chiaroscuro shadow floor - velvet contrast on the dark side of the bust
     const hemi = new HemisphereLight(0xb8c2cc, 0x07080c, 0.22);
     this.scene.add(hemi);
   }
@@ -815,7 +815,7 @@ export class Scene3D {
       this.controls.update();
     }
 
-    // Exploded view animation — skip work completely once settled
+    // Exploded view animation - skip work completely once settled
     const expDiff = this.targetExplode - this.explodeAmount;
     if (Math.abs(expDiff) > 0.0005) {
       this.explodeAmount += expDiff * damp(5.0, dt);
@@ -825,7 +825,7 @@ export class Scene3D {
       this._applyExplodedOffsets(this.explodeAmount);
     }
 
-    // Hardware-only head fade — shared single material, skipped once settled
+    // Hardware-only head fade - shared single material, skipped once settled
     if (!this._headSettled && this.headMaterial) {
       const targetOp = this.hardwareOnly ? 0.0 : 1.0;
       const cur = this.headMaterial.opacity;

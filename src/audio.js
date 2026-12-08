@@ -1,5 +1,5 @@
 /**
- * AMB · 01 — Procedural Spatial Sound Engine (Web Audio API)
+ * AMB-01 - Procedural Spatial Sound Engine (Web Audio API)
  * Pure synthesized tactile chrome acoustics with zero external audio files.
  * Optimized: pre-allocated noise buffer (zero scroll GC), auto-suspend when
  * muted or tab hidden (0% idle CPU), and clean one-shot node disconnection.

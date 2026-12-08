@@ -1,5 +1,5 @@
 /**
- * AMB · 01 — Interactive Orchestrator (Performance-Tuned)
+ * AMB-01 - Interactive Orchestrator (Performance-Tuned)
  * Zero-layout-thrash scroll & cursor loops, delegated events,
  * real GLB preloader progress, and clean DOM lifecycle.
  */
@@ -383,7 +383,7 @@ checkoutForm.addEventListener('submit', (e) => {
   const eng = document.getElementById('engraving-input').value.trim();
   const num = String(Math.floor(100 + Math.random() * 390)).padStart(4, '0');
   receiptCode.textContent = `#AMB-01-${num}`;
-  successSummary.textContent = `Gracias, ${name}. Configuración: implante ${selectedSide.toLowerCase()}, óptica ${selectedLens.toLowerCase()}${eng ? `, grabado «${eng}»` : ''}. Envío prioritario a ${city}.`;
+  successSummary.textContent = `Gracias, ${name}. Configuración: implante ${selectedSide.toLowerCase()}, óptica ${selectedLens.toLowerCase()}${eng ? `, grabado "${eng}"` : ''}. Envío prioritario a ${city}.`;
   checkoutBody.hidden = true;
   checkoutSuccess.hidden = false;
   stage.triggerNeuralPulse();
