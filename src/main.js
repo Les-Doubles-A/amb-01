@@ -199,7 +199,7 @@ function updateConfigSummary() {
   if (!configSummary) return;
   const eng = engravingInput?.value.trim();
   const engPart = eng ? `, grabado «${eng}»` : '';
-  configSummary.textContent = `Configuración actual: AMB-01 lado ${selectedSide.toLowerCase()}, lente ${selectedLensChoice.toLowerCase()}${engPart} — 1.000 €.`;
+  configSummary.textContent = `Configuración actual: AMB-01 lado ${selectedSide.toLowerCase()}, lente ${selectedLensChoice.toLowerCase()}${engPart}. Precio: 1.000 €.`;
 }
 
 sideBtns.forEach((btn) => {

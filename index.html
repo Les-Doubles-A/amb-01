@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#09090b" />
-  <title>AMB-01 — Monóculo óptico y microchip temporal</title>
+  <title>AMB-01 | Monóculo óptico y microchip temporal</title>
   <link rel="icon" type="image/png" href="./assets/favicon.png" />
   <meta name="description" content="AMB-01: monóculo de acero 316L con lentes intercambiables por longitud de onda y microchip temporal de 2 mm. 1.000 €." />
   <link rel="preload" href="./models/monocle_implant.glb?v=3" as="fetch" crossorigin />
-  <link rel="modulepreload" href="./dist/app.min.js?v=6" />
+  <link rel="modulepreload" href="./dist/app.min.js?v=7" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
@@ -37,7 +37,7 @@
 
   <!-- Free 360° Mode Banner -->
   <div id="orbit-hint" class="orbit-hint" aria-live="polite">
-    <span>Arrastra para rotar · Rueda o pellizco para acercar</span>
+    <span>Arrastra para rotar, usa la rueda o pellizca para acercar</span>
     <button id="exit-orbit-btn" class="text-action" type="button">Salir de 360°</button>
   </div>
 
@@ -76,7 +76,7 @@
         <p class="section-tag">Monóculo óptico y microchip temporal</p>
         <h1 class="hero-title">AMB-01</h1>
         <p class="lead-copy">
-          Un monóculo de acero 316L unido por cable a un microchip de dos milímetros sobre la sien. La lente cambia según la longitud de onda que necesites ver; el microchip gestiona el audio, la IA en local y la regulación física sin depender de la nube.
+          Monóculo de acero 316L conectado por cable a un microchip de dos milímetros en la sien. Cambias la lente según la longitud de onda que quieras ver, y el microchip se encarga del sonido, la IA local y la regulación física sin subir datos a internet.
         </p>
 
         <div class="action-row">
@@ -84,33 +84,33 @@
           <button id="hero-explore-360" class="btn-outline" type="button">Girar el modelo en 360°</button>
         </div>
 
-        <p class="hero-price-line">Precio único: <strong>1.000 €</strong> — conjunto completo con estuche y lentes.</p>
+        <p class="hero-price-line">Precio único: <strong>1.000 €</strong> (conjunto completo con estuche y lentes).</p>
       </div>
     </section>
 
     <!-- 2. MONÓCULO (Johan) -->
     <section id="optica" class="stage-section section-left" data-preset="optica">
       <div class="editorial-block reveal">
-        <p class="section-tag tag-amber">Parte I — Monóculo</p>
-        <h2 class="section-title">Lentes por longitud de onda y cámara integrada.</h2>
+        <p class="section-tag tag-amber">Parte I: Monóculo</p>
+        <h2 class="section-title">Lentes intercambiables y cámara integrada</h2>
         <p class="section-copy">
-          La montura en cromo espejo admite lentes intercambiables para ampliar el espectro visible según el entorno: filtro ámbar contra la luz azul, contraste nocturno o lectura en baja luz. Desde fuera, la superficie oculta tu pupila y bloquea el seguimiento ocular.
+          La montura de acero con acabado cromo espejo permite cambiar la lente según la longitud de onda que necesites ver: ámbar para cortar la luz azul, violeta para subir el contraste o cian cuando hay poca luz. Desde fuera, el cristal oculta tu pupila para evitar el seguimiento ocular.
         </p>
         <p class="section-copy">
-          Integra una cámara discreta con zoom fluido tipo OptiFine, lectura directa de códigos QR, reconocimiento de otros usuarios AMB y micrófono con traducción en tiempo real.
+          Lleva una cámara pequeña con zoom fluido tipo OptiFine, lectura de códigos QR, reconocimiento de otros usuarios de AMB y micrófono con traducción en directo.
         </p>
 
         <div class="wavelength-picker" role="group" aria-label="Probar lentes por longitud de onda">
           <span class="picker-label">Probar lente sobre la vista</span>
           <div class="picker-row">
             <button class="lens-btn active" data-lens-mode="amber" type="button">
-              <span class="dot" style="--c:#e5b84b"></span>Ámbar · Luz azul
+              <span class="dot" style="--c:#e5b84b"></span>Ámbar (luz azul)
             </button>
             <button class="lens-btn" data-lens-mode="violet" type="button">
-              <span class="dot" style="--c:#6a575d"></span>Violeta · UV / Contraste
+              <span class="dot" style="--c:#6a575d"></span>Violeta (UV y contraste)
             </button>
             <button class="lens-btn" data-lens-mode="cyan" type="button">
-              <span class="dot" style="--c:#2fd4d6"></span>Cian · Baja luz
+              <span class="dot" style="--c:#2fd4d6"></span>Cian (baja luz)
             </button>
             <button class="lens-btn" data-lens-mode="off" type="button">
               Sin filtro
@@ -124,9 +124,9 @@
     <section id="filamento" class="stage-section section-bottom-left" data-preset="filamento">
       <div class="editorial-block editorial-narrow reveal">
         <p class="section-tag">Enlace físico</p>
-        <h2 class="section-title">Cable de acero 316L bajo el pómulo.</h2>
+        <h2 class="section-title">Cable de acero 316L bajo el pómulo</h2>
         <p class="section-copy">
-          En lugar de transmitir vídeo y audio por Bluetooth, un hilo metálico de 1,64 mm conecta directamente la óptica con la sien. Cero latencia inalámbrica y alimentación continua desde un único módulo.
+          En lugar de mandar vídeo y audio por Bluetooth, un hilo metálico de 1,64 mm conecta directamente el monóculo con la sien. Así no hay retraso inalámbrico y todo se alimenta desde un solo módulo.
         </p>
       </div>
     </section>
@@ -134,13 +134,13 @@
     <!-- 4. MICROCHIP (Adam) -->
     <section id="implante" class="stage-section section-left" data-preset="implante">
       <div class="editorial-block reveal">
-        <p class="section-tag tag-cyan">Parte II — Microchip temporal</p>
-        <h2 class="section-title">Dos milímetros en la sien, sin nube externa.</h2>
+        <p class="section-tag tag-cyan">Parte II: Microchip temporal</p>
+        <h2 class="section-title">Dos milímetros en la sien, todo en local</h2>
         <p class="section-copy">
-          El microchip se adapta a cada usuario y procesa todo en una red local evolutiva para que tus datos no salgan del dispositivo. Envía música directamente sin auriculares y ejecuta herramientas de apoyo con IA en local.
+          El microchip se adapta a cada usuario y trabaja en una red local propia para que tus datos no salgan del aparato. Envía música directamente sin auriculares y ejecuta herramientas de IA en local.
         </p>
         <p class="section-copy">
-          También regula el cuerpo en dos sentidos: descargas electrostáticas suaves para relajar la tensión, y estimulación física calibrada cuando hace falta rendimiento extra.
+          También actúa sobre el cuerpo con dos modos: descargas electrostáticas suaves para relajarte cuando tienes estrés, y estimulación física calibrada cuando necesitas un impulso durante un esfuerzo.
         </p>
 
         <div class="action-row">
@@ -154,7 +154,7 @@
     <section id="arquitectura" class="stage-section section-left" data-preset="arquitectura">
       <div class="editorial-block reveal">
         <p class="section-tag">Despiece y materiales</p>
-        <h2 class="section-title">Cinco acabados reales del conjunto.</h2>
+        <h2 class="section-title">Cinco acabados del conjunto</h2>
         <p class="section-copy">
           Pulsa un material para enfocar la pieza correspondiente en el modelo 3D o separa las capas para ver el ensamblaje completo.
         </p>
@@ -227,7 +227,7 @@
         </div>
 
         <p id="config-summary" class="config-summary">
-          Configuración actual: AMB-01 lado izquierdo, lente ámbar (luz azul) — 1.000 €.
+          Configuración actual: AMB-01 lado izquierdo, lente ámbar (luz azul). Precio: 1.000 €.
         </p>
 
         <div class="action-row">
@@ -240,9 +240,9 @@
             <span class="logo-plate logo-plate-xs">
               <img src="./assets/amb_logo.png" alt="AMB" width="240" height="163" loading="lazy" decoding="async" />
             </span>
-            <span>AMB-01 — Presentado por Axel, Johan y Adam</span>
+            <span>AMB-01, presentado por Axel, Johan y Adam</span>
           </div>
-          <span>Monóculo + Microchip · 1.000 €</span>
+          <span>Monóculo + Microchip (1.000 €)</span>
         </footer>
       </div>
     </section>
@@ -262,6 +262,6 @@
     </div>
   </div>
 
-  <script type="module" src="./dist/app.min.js?v=6"></script>
+  <script type="module" src="./dist/app.min.js?v=7"></script>
 </body>
 </html>

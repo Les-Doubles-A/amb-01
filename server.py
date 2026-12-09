@@ -1,5 +1,5 @@
 """
-AMB · 01 — Fast Zero-Dependency Local Server
+AMB-01: Fast Zero-Dependency Local Server
 Transparent Brotli/Gzip compression with in-memory cache, proper MIME types,
 and immutable caching headers for static assets.
 """
@@ -104,7 +104,7 @@ class ThreadedTCPServer(socketserver.ThreadingMixIn, socketserver.TCPServer):
 if __name__ == "__main__":
     with ThreadedTCPServer(("", PORT), FastStaticHandler) as httpd:
         comp = "Brotli + Gzip" if HAS_BROTLI else "Gzip"
-        print(f"AMB · 01 server running at http://localhost:{PORT} ({comp})")
+        print(f"AMB-01 server running at http://localhost:{PORT} ({comp})")
         try:
             httpd.serve_forever()
         except KeyboardInterrupt:
