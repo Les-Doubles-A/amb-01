@@ -10,9 +10,6 @@
  */
 import {
   ACESFilmicToneMapping,
-  AdditiveBlending,
-  BufferAttribute,
-  BufferGeometry,
   Color,
   DirectionalLight,
   DoubleSide,
@@ -23,8 +20,6 @@ import {
   PerspectiveCamera,
   PMREMGenerator,
   PointLight,
-  Points,
-  PointsMaterial,
   Quaternion,
   Scene,
   SRGBColorSpace,
@@ -230,6 +225,7 @@ export class Scene3D {
     this.parts = Object.create(null);
     this.headMeshes = [];
     this.headMaterial = null;
+    this.glassMaterial = null;
     this.orangeMaterial = null;
     this.cyanMaterial = null;
     this._sharedMaterials = [];
@@ -264,7 +260,6 @@ export class Scene3D {
     this._applyResponsivePreset('inicio', true);
     this.camera.lookAt(this.currentLook);
 
-    this._setupAmbientDust();
     this._tick = this._animate.bind(this);
     this._loadModel();
     this._bindEvents();
@@ -375,47 +370,6 @@ export class Scene3D {
     this.scene.add(hemi);
   }
 
-  _setupAmbientDust() {
-    const count = 80;
-    const positions = new Float32Array(count * 3);
-    const colors = new Float32Array(count * 3);
-    const palette = [
-      new Color('#C7CDD1'),
-      new Color('#C7CDD1'),
-      new Color('#FFDB80'),
-      new Color('#00FDFF'),
-      new Color('#FFB700'),
-    ];
-
-    for (let i = 0; i < count; i++) {
-      const r = 0.24 + Math.random() * 0.42;
-      const theta = Math.random() * Math.PI * 2;
-      const y = (Math.random() - 0.5) * 0.45;
-      const i3 = i * 3;
-      positions[i3] = Math.cos(theta) * r;
-      positions[i3 + 1] = y;
-      positions[i3 + 2] = Math.sin(theta) * r;
-      const col = palette[i % palette.length];
-      colors[i3] = col.r;
-      colors[i3 + 1] = col.g;
-      colors[i3 + 2] = col.b;
-    }
-
-    const geo = new BufferGeometry();
-    geo.setAttribute('position', new BufferAttribute(positions, 3));
-    geo.setAttribute('color', new BufferAttribute(colors, 3));
-    const mat = new PointsMaterial({
-      size: 0.0026,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.4,
-      blending: AdditiveBlending,
-      depthWrite: false,
-    });
-    this.dust = new Points(geo, mat);
-    this.scene.add(this.dust);
-  }
-
   _createMaterialPool() {
     const head = new MeshStandardMaterial({
       color: 0x1d1f24,
@@ -500,6 +454,7 @@ export class Scene3D {
     });
 
     this.headMaterial = head;
+    this.glassMaterial = glass;
     this.orangeMaterial = orange;
     this.cyanMaterial = cyan;
     this._sharedMaterials = [
@@ -671,6 +626,21 @@ export class Scene3D {
 
   triggerNeuralPulse() {
     this.pulseEnergy = 1.0;
+  }
+
+  setLensMode(mode) {
+    if (!this.glassMaterial) return;
+    const presets = {
+      amber: { color: 0xffd268, emissive: 0xb87d10, emissiveIntensity: 0.20, opacity: 0.36 },
+      violet: { color: 0x8b6e78, emissive: 0x4a343c, emissiveIntensity: 0.18, opacity: 0.40 },
+      cyan: { color: 0x5fe3e5, emissive: 0x168d90, emissiveIntensity: 0.22, opacity: 0.36 },
+      off: { color: 0xdbe2e6, emissive: 0x22262a, emissiveIntensity: 0.05, opacity: 0.24 },
+    };
+    const p = presets[mode] || presets.amber;
+    this.glassMaterial.color.setHex(p.color);
+    this.glassMaterial.emissive.setHex(p.emissive);
+    this.glassMaterial.emissiveIntensity = p.emissiveIntensity;
+    this.glassMaterial.opacity = p.opacity;
   }
 
   spotlightMaterial(key) {
@@ -859,11 +829,6 @@ export class Scene3D {
         1.85 + Math.sin(elapsed * 2.6 + Math.PI * 0.7) * 0.45 + this.pulseEnergy * 4.8;
     }
 
-    if (this.dust && !this.reducedMotion) {
-      this.dust.rotation.y = elapsed * 0.028;
-      this.dust.rotation.x = Math.sin(elapsed * 0.15) * 0.04;
-    }
-
     this.renderer.render(this.scene, this.camera);
   }
 
@@ -874,10 +839,6 @@ export class Scene3D {
     window.removeEventListener('pointermove', this._onPointerMove);
     document.removeEventListener('visibilitychange', this._onVisibility);
     this.controls.dispose();
-    if (this.dust) {
-      this.dust.geometry.dispose();
-      this.dust.material.dispose();
-    }
     this.rootGroup.traverse((o) => {
       if (o.isMesh && o.geometry) o.geometry.dispose();
     });

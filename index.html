@@ -4,506 +4,257 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#09090b" />
-  <title>AMB-01 - Monóculo óptico y microchip temporal (1.000 €)</title>
+  <title>AMB-01 — Monóculo óptico y microchip temporal</title>
   <link rel="icon" type="image/png" href="./assets/favicon.png" />
-  <meta name="description" content="AMB-01. Monóculo en acero crómico con lente ámbar óptica y microchip temporal de 2 mm conectados por filamento de 1,64 mm. 1.000 €." />
+  <meta name="description" content="AMB-01: monóculo de acero 316L con lentes intercambiables por longitud de onda y microchip temporal de 2 mm. 1.000 €." />
   <link rel="preload" href="./models/monocle_implant.glb?v=3" as="fetch" crossorigin />
-  <link rel="modulepreload" href="./dist/app.min.js?v=5" />
+  <link rel="modulepreload" href="./dist/app.min.js?v=6" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="./dist/style.min.css?v=5" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./dist/style.min.css?v=6" />
 </head>
 <body>
   <!-- Preloader -->
   <div id="preloader" class="preloader" aria-hidden="false">
     <div class="preloader-inner">
-      <img src="./assets/amb_logo.png" alt="AMB" class="preloader-logo" width="240" height="163" decoding="async" fetchpriority="high" />
+      <div class="logo-plate">
+        <img src="./assets/amb_logo.png" alt="AMB" width="240" height="163" decoding="async" fetchpriority="high" />
+      </div>
       <div class="preloader-bar"><div class="preloader-fill" id="preloader-fill"></div></div>
-      <span class="mono-label">CARGANDO MODELO 3D / AMB-01</span>
+      <span class="preloader-text">Cargando modelo 3D</span>
     </div>
   </div>
 
-  <!-- Amber Optical Vision Filter Overlay -->
-  <div id="amber-filter-overlay" class="amber-filter-overlay" aria-hidden="true"></div>
+  <!-- Optical Wavelength Lens Overlay -->
+  <div id="lens-overlay" class="lens-overlay" aria-hidden="true"></div>
 
   <!-- Fixed Fullscreen 3D WebGL Stage -->
-  <canvas id="stage-3d" aria-label="Modelo 3D interactivo del monóculo AMB-01 y su microchip temporal"></canvas>
+  <canvas id="stage-3d" aria-label="Modelo 3D interactivo de AMB-01"></canvas>
 
-  <!-- Subtle Directional Darkroom Scrim (keeps 3D clear while ensuring text contrast) -->
-  <div class="studio-vignette" aria-hidden="true"></div>
+  <!-- Soft Directional Scrim for Typography Legibility -->
+  <div class="stage-scrim" aria-hidden="true"></div>
 
-  <!-- Free 360° Mode Bar -->
+  <!-- Free 360° Mode Banner -->
   <div id="orbit-hint" class="orbit-hint" aria-live="polite">
-    <span class="orbit-indicator" aria-hidden="true"></span>
-    <span class="orbit-hint-text">360° LIBRE: ARRASTRA PARA ROTAR, RUEDA O PELLIZCO PARA ZOOM</span>
-    <button id="exit-orbit-btn" class="orbit-exit-btn" type="button">Salir</button>
+    <span>Arrastra para rotar · Rueda o pellizco para acercar</span>
+    <button id="exit-orbit-btn" class="text-action" type="button">Salir de 360°</button>
   </div>
 
-  <!-- Full-Width Top Instrument Bar -->
-  <header class="nav-shell">
-    <nav class="nav-bar" aria-label="Navegación principal">
-      <a href="#inicio" class="nav-brand" data-sound="hover">
-        <img src="./assets/amb_logo.png" alt="Logo AMB" class="brand-mark" width="240" height="163" decoding="async" fetchpriority="high" />
-        <span class="brand-name">AMB-01</span>
-      </a>
+  <!-- Minimal Corner Anchors (No Full-Width Bar, No Dock) -->
+  <header class="corner-header">
+    <a href="#inicio" class="corner-brand">
+      <span class="logo-plate logo-plate-sm">
+        <img src="./assets/amb_logo.png" alt="AMB" width="240" height="163" decoding="async" fetchpriority="high" />
+      </span>
+      <span class="brand-title">AMB-01</span>
+    </a>
 
-      <div class="nav-links">
-        <a href="#optica" data-chapter="optica" data-sound="hover"><span>01</span> Monóculo</a>
-        <a href="#filamento" data-chapter="filamento" data-sound="hover"><span>02</span> Filamento</a>
-        <a href="#implante" data-chapter="implante" data-sound="hover"><span>03</span> Microchip</a>
-        <a href="#arquitectura" data-chapter="arquitectura" data-sound="hover"><span>04</span> Despiece</a>
-        <a href="#especificaciones" data-chapter="especificaciones" data-sound="hover"><span>05</span> Ficha</a>
-      </div>
-
-      <div class="nav-actions">
-        <button id="sound-toggle" class="sound-pill" type="button" aria-pressed="false" title="Activar o desactivar sonido">
-          <span class="wave-bars" aria-hidden="true">
-            <i></i><i></i><i></i><i></i>
-          </span>
-          <span id="sound-label" class="sound-label-text">Sonido</span>
-        </button>
-
-        <button class="btn-chrome btn-nav-buy" data-open-checkout data-sound="click" type="button">
-          <span class="buy-word">Reservar</span>
-          <span class="btn-price">1.000 €</span>
-        </button>
-      </div>
-    </nav>
+    <div class="corner-tools">
+      <button id="open-keynote-btn" class="corner-btn" type="button">Vídeo</button>
+      <button id="toggle-orbit-btn" class="corner-btn" type="button" aria-pressed="false">360°</button>
+      <button id="sound-toggle" class="corner-btn" type="button" aria-pressed="false">Sonido</button>
+    </div>
   </header>
 
-  <!-- Scroll Progress Hairline -->
-  <div class="scroll-rail" aria-hidden="true">
-    <div id="scroll-progress" class="scroll-fill"></div>
-  </div>
+  <!-- Quiet Left-Edge Chapter Rail -->
+  <nav class="chapter-rail" aria-label="Capítulos">
+    <a href="#inicio" data-chapter="inicio" class="active">Inicio</a>
+    <a href="#optica" data-chapter="optica">Monóculo</a>
+    <a href="#filamento" data-chapter="filamento">Filamento</a>
+    <a href="#implante" data-chapter="implante">Microchip</a>
+    <a href="#arquitectura" data-chapter="arquitectura">Materiales</a>
+    <a href="#precio" data-chapter="adquirir">Precio</a>
+  </nav>
 
-  <!-- Scroll-Choreographed 3D Experience -->
+  <!-- Open Editorial Flow Over 3D Stage -->
   <main id="experience">
 
-    <!-- SECTION 0: HERO -->
-    <section id="inicio" class="chapter chapter-hero" data-preset="inicio">
-      <div class="hero-content">
-        <div class="eyebrow-row">
-          <span class="mono-label">SISTEMA DUAL DE ÓPTICA Y MICROCHIP</span>
-          <span class="mono-dim">MOD. AMB-01</span>
-        </div>
-
-        <h1 class="display-xl">
-          AMB-01
-        </h1>
-
-        <p class="hero-lead">
-          Dos piezas conectadas por un filamento de acero 316L: un <strong>monóculo con lente ámbar</strong> que amplía el espectro visible, graba, hace zoom y traduce al vuelo, y un <strong>microchip temporal de 2 mm</strong> para audio directo, herramientas de IA local y regulación física.
+    <!-- 1. INICIO -->
+    <section id="inicio" class="stage-section section-hero" data-preset="inicio">
+      <div class="editorial-block">
+        <p class="section-tag">Monóculo óptico y microchip temporal</p>
+        <h1 class="hero-title">AMB-01</h1>
+        <p class="lead-copy">
+          Un monóculo de acero 316L unido por cable a un microchip de dos milímetros sobre la sien. La lente cambia según la longitud de onda que necesites ver; el microchip gestiona el audio, la IA en local y la regulación física sin depender de la nube.
         </p>
 
-        <div class="hero-cta-row">
-          <button class="btn-chrome btn-lg" data-open-checkout data-sound="click" type="button">
-            <span>Reservar unidad</span>
-            <span class="btn-divider"></span>
-            <strong>1.000 €</strong>
-          </button>
-
-          <button id="hero-explore-360" class="btn-glass btn-lg" data-sound="click" type="button">
-            <span>Rotar en 360°</span>
-          </button>
-
-          <button id="open-keynote-btn" class="btn-glass btn-lg" data-sound="click" type="button">
-            <span>Keynote 3D</span>
-          </button>
+        <div class="action-row">
+          <button id="hero-video-btn" class="btn-primary" type="button">Ver presentación en vídeo</button>
+          <button id="hero-explore-360" class="btn-outline" type="button">Girar el modelo en 360°</button>
         </div>
 
-        <div class="hero-foot-row">
-          <button id="hero-sound-btn" class="btn-ghost" type="button">
-            Activar audio del estudio
-          </button>
-          <span class="mono-dim">CROMO 316L / LENTE ÁMBAR / 72 PINES</span>
-        </div>
+        <p class="hero-price-line">Precio único: <strong>1.000 €</strong> — conjunto completo con estuche y lentes.</p>
       </div>
     </section>
 
-    <!-- SECTION 1: PARTE I - MONÓCULO -->
-    <section id="optica" class="chapter chapter-left" data-preset="optica">
-      <article class="plate plate-amber reveal">
-        <div class="card-kicker">
-          <span class="idx">01</span>
-          <span>PARTE I / MONÓCULO</span>
-        </div>
-        <h2 class="display-md">
-          Lente ámbar y óptica de cámara.
-        </h2>
-        <p class="body-copy">
-          Montura en cromo espejo con lente ámbar transparente. Amplía el rango visible, corta la luz azul y oculta tu pupila frente a cámaras o miradas externas.
+    <!-- 2. MONÓCULO (Johan) -->
+    <section id="optica" class="stage-section section-left" data-preset="optica">
+      <div class="editorial-block reveal">
+        <p class="section-tag tag-amber">Parte I — Monóculo</p>
+        <h2 class="section-title">Lentes por longitud de onda y cámara integrada.</h2>
+        <p class="section-copy">
+          La montura en cromo espejo admite lentes intercambiables para ampliar el espectro visible según el entorno: filtro ámbar contra la luz azul, contraste nocturno o lectura en baja luz. Desde fuera, la superficie oculta tu pupila y bloquea el seguimiento ocular.
+        </p>
+        <p class="section-copy">
+          Integra una cámara discreta con zoom fluido tipo OptiFine, lectura directa de códigos QR, reconocimiento de otros usuarios AMB y micrófono con traducción en tiempo real.
         </p>
 
-        <ul class="feature-list feature-list-amber">
-          <li><strong>Espectro ampliado y filtro azul</strong><span>Mayor definición en baja luz y menos fatiga visual.</span></li>
-          <li><strong>Cámara con zoom tipo OptiFine</strong><span>Graba el entorno y acerca la imagen sin saltos.</span></li>
-          <li><strong>Ocultación pupilar</strong><span>La cara exterior ámbar bloquea la lectura del iris y la pupila.</span></li>
-          <li><strong>Escáner QR y detección AMB</strong><span>Lee códigos al instante y reconoce otros dispositivos AMB cercanos.</span></li>
-          <li><strong>IA ambiental y micrófono traductor</strong><span>Interpreta lo que tienes delante y traduce conversaciones en directo.</span></li>
-        </ul>
-
-        <button id="amber-vision-toggle" class="btn-glass btn-full" type="button" aria-pressed="false">
-          <span class="swatch-dot" style="--sw:#e5b84b"></span>
-          <span id="amber-vision-label">Probar filtro óptico ámbar</span>
-        </button>
-      </article>
-    </section>
-
-    <!-- SECTION 2: FILAMENTO -->
-    <section id="filamento" class="chapter chapter-right" data-preset="filamento">
-      <article class="plate reveal">
-        <div class="card-kicker">
-          <span class="idx">02</span>
-          <span>ENLACE / FILAMENTO CRÓMICO</span>
-        </div>
-        <h2 class="display-md">
-          Hilo conductor de 1,64 mm bajo el pómulo.
-        </h2>
-        <p class="body-copy">
-          Un cable flexible de acero crómico 316L une físicamente la óptica del monóculo con el microchip temporal. Transmite vídeo, audio y alimentación sin latencia inalámbrica.
-        </p>
-
-        <div class="card-specs-mini">
-          <div><strong>1,64 mm</strong><span>Diámetro exterior</span></div>
-          <div><strong>0 ms</strong><span>Enlace cableado</span></div>
-          <div><strong>316L</strong><span>Acero crómico</span></div>
-        </div>
-      </article>
-    </section>
-
-    <!-- SECTION 3: PARTE II - MICROCHIP -->
-    <section id="implante" class="chapter chapter-left" data-preset="implante">
-      <article class="plate plate-cyan reveal">
-        <div class="card-kicker">
-          <span class="idx">03</span>
-          <span>PARTE II / MICROCHIP TEMPORAL</span>
-        </div>
-        <h2 class="display-md">
-          2 mm sobre la sien, 72 pines y red local.
-        </h2>
-        <p class="body-copy">
-          Diseñado para adaptarse a cualquier usuario y configurarse según tus necesidades. Opera sobre una red local evolutiva para que tus datos no salgan del dispositivo.
-        </p>
-
-        <ul class="feature-list feature-list-cyan">
-          <li><strong>Audio neural directo</strong><span>Escucha música sin llevar auriculares externos.</span></li>
-          <li><strong>Asistencia cognitiva con IA</strong><span>Herramientas de inteligencia artificial ejecutadas en local.</span></li>
-          <li><strong>Red local evolutiva</strong><span>Procesamiento propio sin nube externa para proteger tus datos.</span></li>
-          <li><strong>Relajación electrostática</strong><span>Descargas suaves reguladas para reducir tensión y estrés.</span></li>
-          <li><strong>Estimulación física dosificada</strong><span>Impulsos controlados para elevar el rendimiento físico.</span></li>
-        </ul>
-
-        <div class="amb-badge-row">
-          <img src="./assets/amb_logo.png" alt="Emblema AMB" class="amb-mini-logo" width="240" height="163" loading="lazy" decoding="async" />
-          <div class="amb-badge-text">
-            <strong>Adaptable a cualquier usuario</strong>
-            <span>Carcasa con emblema AMB 3D, 72 pines, 2 mm de grosor</span>
-          </div>
-        </div>
-
-        <button id="neural-pulse-btn" class="btn-neural btn-full" type="button">
-          <span class="neural-spark"></span>
-          <span>Emitir pulso neural en el modelo 3D</span>
-        </button>
-      </article>
-    </section>
-
-    <!-- SECTION 4: ARQUITECTURA & MATERIALES -->
-    <section id="arquitectura" class="chapter chapter-right" data-preset="arquitectura">
-      <article class="plate reveal">
-        <div class="card-kicker">
-          <span class="idx">04</span>
-          <span>DESPIECE 3D / MATERIALES</span>
-        </div>
-        <h2 class="display-md">
-          Inspección por componente.
-        </h2>
-        <p class="body-copy">
-          Selecciona un acabado para aislar la pieza en la vista 3D y escuchar su respuesta acústica.
-        </p>
-
-        <div class="swatch-grid" role="group" aria-label="Selector interactivo de materiales">
-          <button class="swatch-card active" data-swatch="chrome" type="button">
-            <span class="swatch-chip" style="background:linear-gradient(135deg,#eef2f5,#b4bcc2,#778087)"></span>
-            <div class="swatch-meta">
-              <strong>Cromo Espejo</strong>
-              <span>Montura y filamento</span>
-            </div>
-          </button>
-
-          <button class="swatch-card" data-swatch="violet" type="button">
-            <span class="swatch-chip" style="background:#5a4a4f"></span>
-            <div class="swatch-meta">
-              <strong>Violeta Humo</strong>
-              <span>Bisel y conectores</span>
-            </div>
-          </button>
-
-          <button class="swatch-card" data-swatch="amber" type="button">
-            <span class="swatch-chip" style="background:#e5b84b"></span>
-            <div class="swatch-meta">
-              <strong>Cristal Ámbar</strong>
-              <span>Lente transparente</span>
-            </div>
-          </button>
-
-          <button class="swatch-card" data-swatch="orange" type="button">
-            <span class="swatch-chip" style="background:#f2a900"></span>
-            <div class="swatch-meta">
-              <strong>Naranja Solar</strong>
-              <span>Bus de energía</span>
-            </div>
-          </button>
-
-          <button class="swatch-card" data-swatch="cyan" type="button">
-            <span class="swatch-chip" style="background:#2fd4d6"></span>
-            <div class="swatch-meta">
-              <strong>Cian Eléctrico</strong>
-              <span>Circuitería de telemetría óptica</span>
-            </div>
-          </button>
-        </div>
-
-        <div class="arch-controls">
-          <button id="arch-explode-btn" class="btn-glass active" type="button" aria-pressed="true">Despiece 3D activo</button>
-          <button id="arch-hardware-btn" class="btn-glass" type="button" aria-pressed="false">Solo hardware</button>
-        </div>
-      </article>
-    </section>
-
-    <!-- SECTION 5: COMPARATIVE HARDWARE SPEC LEDGER (MONÓCULO VS MICROCHIP) -->
-    <section id="especificaciones" class="chapter chapter-ledger" data-preset="especificaciones">
-      <div class="ledger-wrap reveal">
-        <div class="ledger-head">
-          <span class="mono-label">05 / FICHA COMPARATIVA DE MÓDULOS</span>
-          <h2 class="display-lg">Monóculo y microchip por separado.</h2>
-        </div>
-
-        <div class="ledger-grid">
-          <div class="ledger-col ledger-col-amber">
-            <div class="ledger-col-head">
-              <span class="mono-label">MÓDULO A</span>
-              <h3>Monóculo óptico</h3>
-            </div>
-            <dl class="ledger-list">
-              <div class="ledger-row">
-                <dt><span>A1</span> Óptica y espectro</dt>
-                <dd>Amplía el espectro visible y filtra la luz azul con lente ámbar en montura de cromo espejo.</dd>
-              </div>
-              <div class="ledger-row">
-                <dt><span>A2</span> Privacidad pupilar</dt>
-                <dd>Oculta la pupila desde el exterior para impedir seguimiento ocular o lectura del iris.</dd>
-              </div>
-              <div class="ledger-row">
-                <dt><span>A3</span> Cámara y zoom OptiFine</dt>
-                <dd>Grabación del entorno y acercamiento óptico continuo sin pérdida de fluidez.</dd>
-              </div>
-              <div class="ledger-row">
-                <dt><span>A4</span> QR y usuarios AMB</dt>
-                <dd>Lectura inmediata de códigos QR e identificación de otros portadores de AMB-01.</dd>
-              </div>
-              <div class="ledger-row">
-                <dt><span>A5</span> IA ambiental y micrófono</dt>
-                <dd>Reconoce el contexto visual y traduce conversaciones en directo.</dd>
-              </div>
-            </dl>
-          </div>
-
-          <div class="ledger-col ledger-col-cyan">
-            <div class="ledger-col-head">
-              <span class="mono-label">MÓDULO B</span>
-              <h3>Microchip temporal</h3>
-            </div>
-            <dl class="ledger-list">
-              <div class="ledger-row">
-                <dt><span>B1</span> Audio directo</dt>
-                <dd>Reproducción de música directa al canal auditivo sin auriculares externos.</dd>
-              </div>
-              <div class="ledger-row">
-                <dt><span>B2</span> IA cerebral</dt>
-                <dd>Herramientas de apoyo cognitivo integradas en el propio módulo de 72 pines.</dd>
-              </div>
-              <div class="ledger-row">
-                <dt><span>B3</span> Red local evolutiva</dt>
-                <dd>Aprende en local sin enviar tus datos personales a servidores externos.</dd>
-              </div>
-              <div class="ledger-row">
-                <dt><span>B4</span> Relajación electrostática</dt>
-                <dd>Pulsos electrostáticos suaves calibrados para bajar el nivel de estrés.</dd>
-              </div>
-              <div class="ledger-row">
-                <dt><span>B5</span> Impulso físico e integración</dt>
-                <dd>Estimulación física dosificada. Perfil de 2 mm personalizable e integrable para todos.</dd>
-              </div>
-            </dl>
+        <div class="wavelength-picker" role="group" aria-label="Probar lentes por longitud de onda">
+          <span class="picker-label">Probar lente sobre la vista</span>
+          <div class="picker-row">
+            <button class="lens-btn active" data-lens-mode="amber" type="button">
+              <span class="dot" style="--c:#e5b84b"></span>Ámbar · Luz azul
+            </button>
+            <button class="lens-btn" data-lens-mode="violet" type="button">
+              <span class="dot" style="--c:#6a575d"></span>Violeta · UV / Contraste
+            </button>
+            <button class="lens-btn" data-lens-mode="cyan" type="button">
+              <span class="dot" style="--c:#2fd4d6"></span>Cian · Baja luz
+            </button>
+            <button class="lens-btn" data-lens-mode="off" type="button">
+              Sin filtro
+            </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 6: ACQUIRE / 1.000 € -->
-    <section id="adquirir" class="chapter chapter-buy" data-preset="adquirir">
-      <div class="buy-sheet reveal">
-        <div class="buy-top">
-          <span class="mono-label">06 / RESERVA DE UNIDAD</span>
-          <span class="mono-dim">AMB-01 COMPLETO</span>
+    <!-- 3. FILAMENTO -->
+    <section id="filamento" class="stage-section section-bottom-left" data-preset="filamento">
+      <div class="editorial-block editorial-narrow reveal">
+        <p class="section-tag">Enlace físico</p>
+        <h2 class="section-title">Cable de acero 316L bajo el pómulo.</h2>
+        <p class="section-copy">
+          En lugar de transmitir vídeo y audio por Bluetooth, un hilo metálico de 1,64 mm conecta directamente la óptica con la sien. Cero latencia inalámbrica y alimentación continua desde un único módulo.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. MICROCHIP (Adam) -->
+    <section id="implante" class="stage-section section-left" data-preset="implante">
+      <div class="editorial-block reveal">
+        <p class="section-tag tag-cyan">Parte II — Microchip temporal</p>
+        <h2 class="section-title">Dos milímetros en la sien, sin nube externa.</h2>
+        <p class="section-copy">
+          El microchip se adapta a cada usuario y procesa todo en una red local evolutiva para que tus datos no salgan del dispositivo. Envía música directamente sin auriculares y ejecuta herramientas de apoyo con IA en local.
+        </p>
+        <p class="section-copy">
+          También regula el cuerpo en dos sentidos: descargas electrostáticas suaves para relajar la tensión, y estimulación física calibrada cuando hace falta rendimiento extra.
+        </p>
+
+        <div class="action-row">
+          <button id="neural-pulse-btn" class="btn-outline btn-cyan" type="button">Activar pulso en el microchip 3D</button>
+          <button id="chip-hardware-btn" class="text-action" type="button" aria-pressed="false">Ocultar busto</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MATERIALES & DESPIECE -->
+    <section id="arquitectura" class="stage-section section-left" data-preset="arquitectura">
+      <div class="editorial-block reveal">
+        <p class="section-tag">Despiece y materiales</p>
+        <h2 class="section-title">Cinco acabados reales del conjunto.</h2>
+        <p class="section-copy">
+          Pulsa un material para enfocar la pieza correspondiente en el modelo 3D o separa las capas para ver el ensamblaje completo.
+        </p>
+
+        <div class="material-strip" role="group" aria-label="Materiales del hardware">
+          <button class="mat-btn active" data-swatch="chrome" type="button">
+            <span class="mat-swatch" style="background:linear-gradient(135deg,#eef2f5,#c7cdd1,#778087)"></span>
+            <span>Cromo espejo</span>
+          </button>
+          <button class="mat-btn" data-swatch="violet" type="button">
+            <span class="mat-swatch" style="background:#6a575d"></span>
+            <span>Violeta humo</span>
+          </button>
+          <button class="mat-btn" data-swatch="amber" type="button">
+            <span class="mat-swatch" style="background:#e5b84b"></span>
+            <span>Cristal ámbar</span>
+          </button>
+          <button class="mat-btn" data-swatch="orange" type="button">
+            <span class="mat-swatch" style="background:#f2a900"></span>
+            <span>Naranja solar</span>
+          </button>
+          <button class="mat-btn" data-swatch="cyan" type="button">
+            <span class="mat-swatch" style="background:#2fd4d6"></span>
+            <span>Cian eléctrico</span>
+          </button>
         </div>
 
-        <div class="buy-price-row">
+        <div class="action-row">
+          <button id="arch-explode-btn" class="btn-outline active" type="button" aria-pressed="true">Despiece abierto</button>
+          <button id="arch-hardware-btn" class="btn-outline" type="button" aria-pressed="false">Solo hardware</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PRECIO & CONFIGURACIÓN (Axel) -->
+    <section id="precio" class="stage-section section-closing" data-preset="adquirir">
+      <div class="closing-wrap reveal">
+        <div class="closing-head">
           <div>
-            <h2 class="display-lg">AMB-01</h2>
-            <p class="buy-sub">Monóculo + Filamento 1,64 mm + Microchip Temporal</p>
+            <p class="section-tag">Conjunto completo AMB-01</p>
+            <h2 class="price-display">1.000 €</h2>
           </div>
-          <div class="price-block">
-            <span class="price-figure">1.000 €</span>
-            <span class="price-note">IVA y envío asegurado incluidos</span>
+          <p class="closing-note">
+            Incluye monóculo en cromo 316L, juego de lentes por longitud de onda, filamento conductor, microchip temporal de 72 pines y estuche rígido.
+          </p>
+        </div>
+
+        <div class="inline-config">
+          <div class="cfg-field">
+            <span class="cfg-label">Lado de colocación</span>
+            <div class="cfg-options">
+              <button type="button" class="cfg-btn active" data-side="Izquierdo">Izquierdo</button>
+              <button type="button" class="cfg-btn" data-side="Derecho">Derecho</button>
+            </div>
+          </div>
+
+          <div class="cfg-field">
+            <span class="cfg-label">Lente montada de serie</span>
+            <div class="cfg-options">
+              <button type="button" class="cfg-btn active" data-lens-choice="Ámbar (luz azul)">Ámbar</button>
+              <button type="button" class="cfg-btn" data-lens-choice="Violeta (contraste)">Violeta</button>
+              <button type="button" class="cfg-btn" data-lens-choice="Cian (baja luz)">Cian</button>
+            </div>
+          </div>
+
+          <div class="cfg-field">
+            <label class="cfg-label" for="engraving-input">Grabado interior opcional</label>
+            <input id="engraving-input" class="cfg-input" type="text" maxlength="14" placeholder="Iniciales o marca" />
           </div>
         </div>
 
-        <ul class="included-list">
-          <li><strong>Monóculo:</strong> lente ámbar, filtro azul, ocultación pupilar, cámara, zoom tipo OptiFine, QR, IA ambiental y micrófono traductor.</li>
-          <li><strong>Microchip temporal:</strong> 2 mm, 72 pines, música directa, IA local evolutiva, relajación electrostática y estimulación física.</li>
-          <li><strong>Accesorios:</strong> estuche magnético en grafito mate, paño óptico y grabado láser interior incluido.</li>
-        </ul>
+        <p id="config-summary" class="config-summary">
+          Configuración actual: AMB-01 lado izquierdo, lente ámbar (luz azul) — 1.000 €.
+        </p>
 
-        <div class="buy-actions">
-          <button class="btn-chrome btn-xl" data-open-checkout data-sound="click" type="button">
-            <span>Configurar y reservar (1.000 €)</span>
-          </button>
-          <button id="buy-inspect-btn" class="btn-glass btn-xl" data-sound="click" type="button">
-            <span>Inspeccionar en 360°</span>
-          </button>
+        <div class="action-row">
+          <button id="closing-inspect-btn" class="btn-primary" type="button">Inspeccionar en 360°</button>
+          <button id="closing-video-btn" class="btn-outline" type="button">Ver vídeo de presentación</button>
         </div>
+
+        <footer class="closing-footer">
+          <div class="footer-left">
+            <span class="logo-plate logo-plate-xs">
+              <img src="./assets/amb_logo.png" alt="AMB" width="240" height="163" loading="lazy" decoding="async" />
+            </span>
+            <span>AMB-01 — Presentado por Axel, Johan y Adam</span>
+          </div>
+          <span>Monóculo + Microchip · 1.000 €</span>
+        </footer>
       </div>
     </section>
 
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <img src="./assets/amb_logo.png" alt="AMB" class="footer-logo" width="240" height="163" loading="lazy" decoding="async" />
-          <span>AMB-01 / MONÓCULO ÓPTICO Y MICROCHIP</span>
-        </div>
-        <div class="footer-meta">
-          <span>1.000 €</span>
-          <span>/</span>
-          <span>CROMO 316L / VIOLETA HUMO / ÁMBAR</span>
-        </div>
-      </div>
-    </footer>
   </main>
 
-  <!-- Bottom 3D Control Strip -->
-  <aside class="dock-shell" aria-label="Controles interactivos 3D">
-    <div class="dock-bar">
-      <div class="dock-chapters">
-        <button class="dock-btn active" data-jump="inicio" type="button">Vista</button>
-        <button class="dock-btn" data-jump="optica" type="button">Monóculo</button>
-        <button class="dock-btn" data-jump="filamento" type="button">Cable</button>
-        <button class="dock-btn" data-jump="implante" type="button">Microchip</button>
-      </div>
-      <span class="dock-sep" aria-hidden="true"></span>
-      <div class="dock-tools">
-        <button id="dock-explode" class="dock-tool" type="button" aria-pressed="false">Despiece</button>
-        <button id="dock-hardware" class="dock-tool" type="button" aria-pressed="false">Solo Hardware</button>
-        <button id="dock-orbit" class="dock-tool dock-tool-accent" type="button" aria-pressed="false">360° Libre</button>
-      </div>
-    </div>
-  </aside>
-
-  <!-- Right-Edge Configurator / Reservation Panel (1.000 €) -->
-  <div id="checkout-backdrop" class="checkout-backdrop" aria-hidden="true"></div>
-  <aside id="checkout-drawer" class="checkout-drawer" role="dialog" aria-modal="true" aria-labelledby="checkout-title" aria-hidden="true">
-    <div class="drawer-header">
-      <div class="drawer-brand">
-        <img src="./assets/amb_logo.png" alt="AMB" class="drawer-logo" width="240" height="163" loading="lazy" decoding="async" />
-        <div>
-          <span class="mono-dim">CONFIGURADOR</span>
-          <h2 id="checkout-title">AMB-01</h2>
-        </div>
-      </div>
-      <button id="close-checkout" class="icon-close" type="button" aria-label="Cerrar configurador">X</button>
-    </div>
-
-    <div id="checkout-body" class="drawer-body">
-      <div class="config-group">
-        <label class="config-label">Lado de implante</label>
-        <div class="seg-control">
-          <button type="button" class="seg-btn active" data-side="Izquierdo (Estándar)">Izquierdo</button>
-          <button type="button" class="seg-btn" data-side="Derecho">Derecho</button>
-        </div>
-      </div>
-
-      <div class="config-group">
-        <label class="config-label">Calibración óptica ámbar</label>
-        <div class="seg-control">
-          <button type="button" class="seg-btn active" data-lens="Neutra 0.0">Neutra 0.0</button>
-          <button type="button" class="seg-btn" data-lens="Contraste Nocturno">Nocturno +15%</button>
-        </div>
-      </div>
-
-      <div class="config-group">
-        <label class="config-label" for="engraving-input">Grabado láser interior (opcional)</label>
-        <input id="engraving-input" class="field-input" type="text" maxlength="12" placeholder="Ej. C.M. 01" />
-      </div>
-
-      <form id="checkout-form" class="checkout-form">
-        <div class="config-group">
-          <label class="config-label" for="buyer-name">Nombre completo</label>
-          <input id="buyer-name" class="field-input" type="text" required placeholder="Carlos Mendoza" />
-        </div>
-        <div class="config-group">
-          <label class="config-label" for="buyer-email">Correo electrónico</label>
-          <input id="buyer-email" class="field-input" type="email" required placeholder="carlos@correo.es" />
-        </div>
-        <div class="config-group">
-          <label class="config-label" for="buyer-city">Ciudad de envío</label>
-          <input id="buyer-city" class="field-input" type="text" required placeholder="Valencia, España" />
-        </div>
-
-        <div class="order-summary">
-          <div class="summary-row">
-            <span>AMB-01 (Monóculo + Filamento + Microchip)</span>
-            <strong>1.000 €</strong>
-          </div>
-          <div class="summary-row dim">
-            <span>Envío asegurado</span>
-            <span>Incluido</span>
-          </div>
-          <div class="summary-row total">
-            <span>Total</span>
-            <strong class="price-total">1.000 €</strong>
-          </div>
-        </div>
-
-        <button type="submit" class="btn-chrome btn-xl btn-full">
-          <span>Confirmar reserva (1.000 €)</span>
-        </button>
-      </form>
-    </div>
-
-    <div id="checkout-success" class="drawer-success" hidden>
-      <div class="success-badge">OK</div>
-      <span class="mono-label">RESERVA REGISTRADA</span>
-      <h3>AMB-01 reservado.</h3>
-      <p id="success-summary" class="body-copy"></p>
-      <div class="receipt-box">
-        <div><span>Referencia</span><strong id="receipt-code">#AMB-01-0347</strong></div>
-        <div><span>Importe</span><strong>1.000 €</strong></div>
-        <div><span>Entrega estimada</span><strong>5 a 7 días laborables</strong></div>
-      </div>
-      <button id="done-checkout" class="btn-glass btn-full" type="button">Volver al visor 3D</button>
-    </div>
-  </aside>
-
-  <!-- Fullscreen Keynote 3D Video Modal -->
-  <div id="keynote-modal" class="keynote-modal" role="dialog" aria-modal="true" aria-label="Presentación Keynote 3D AMB-01" aria-hidden="true">
+  <!-- Fullscreen Video Modal -->
+  <div id="keynote-modal" class="keynote-modal" role="dialog" aria-modal="true" aria-label="Vídeo de presentación AMB-01" aria-hidden="true">
     <div class="keynote-modal-box">
       <div class="keynote-modal-head">
-        <span class="mono-label">KEYNOTE 3D / AMB-01</span>
-        <button id="close-keynote-btn" class="icon-close" type="button" aria-label="Cerrar vídeo">X</button>
+        <span>Presentación AMB-01</span>
+        <button id="close-keynote-btn" class="text-action" type="button" aria-label="Cerrar vídeo">Cerrar</button>
       </div>
       <video id="keynote-video" class="keynote-video" controls playsinline preload="metadata">
         <source src="./assets/AMB_01_Keynote_ES.mp4" type="video/mp4" />
@@ -511,6 +262,6 @@
     </div>
   </div>
 
-  <script type="module" src="./dist/app.min.js?v=5"></script>
+  <script type="module" src="./dist/app.min.js?v=6"></script>
 </body>
 </html>
